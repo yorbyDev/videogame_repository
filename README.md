@@ -1,0 +1,69 @@
+# VideoGame Repository API
+
+Backend personal para gestionar, enriquecer y analizar un catálogo de videojuegos.
+Arquitectura en capas desacoplada (API -> services -> repositories/integrations) pensada para
+escalar en registros y funcionalidades.
+
+## Stack
+
+- Python 3.12 + [uv](https://docs.astral.sh/uv/)
+- FastAPI (async) + Uvicorn
+- SQLAlchemy 2.0 async + asyncpg + PostgreSQL 16 (Docker)
+- Alembic (migraciones)
+- Pydantic v2 + pydantic-settings
+- httpx (clientes externos), openpyxl (Excel)
+- pytest + pytest-asyncio, ruff, mypy
+- GitHub Actions (CI)
+
+## Requisitos
+
+- Python 3.12+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- Docker Desktop (PostgreSQL local)
+
+## Puesta en marcha
+
+```bash
+# 1. Dependencias
+uv sync
+
+# 2. Configuracion local
+Copy-Item .env.example .env
+
+# 3. Base de datos
+docker compose up -d
+
+# 4. API en modo desarrollo
+uv run uvicorn app.main:app --reload
+```
+
+- Health: <http://127.0.0.1:8000/health>
+- OpenAPI/Swagger: <http://127.0.0.1:8000/docs>
+
+## Calidad
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy app
+uv run pytest
+```
+
+## Documentacion del proyecto
+
+- `AGENTS.md`: reglas de arquitectura, convenciones y flujo de trabajo.
+- `PROJECT_PLAN.md`: fases, criterios de aceptacion y checklist de estado.
+
+## Estructura
+
+```text
+app/
+  api/v1/         Rutas HTTP, validacion de entrada, dependencias, status codes
+  services/       Casos de uso y reglas de negocio
+  repositories/   Acceso a datos y consultas SQLAlchemy
+  integrations/   Clientes HTTP externos (RAWG, IGDB, ...)
+  models/         Modelos SQLAlchemy
+  schemas/        Esquemas Pydantic
+  core/           Configuracion, base de datos, utilidades transversales
+tests/
+```
