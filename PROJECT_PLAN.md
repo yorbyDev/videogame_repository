@@ -6,12 +6,12 @@ Plan de desarrollo por fases del backend. Actualizar el estado al inicio y cierr
 
 ```
 Leyenda:  [ ] pendiente   [~] en progreso   [x] terminada
-Fase actual: 0 - Bootstrap
+Fase actual: 1 - Dominio + BD (pendiente de aprobacion)
 ```
 
 | Fase | Estado |
 |---|---|
-| 0. Bootstrap | `[~]` |
+| 0. Bootstrap | `[x]` |
 | 1. Dominio + BD | `[ ]` |
 | 2. CRUD Games | `[ ]` |
 | 3. Import Excel | `[ ]` |
@@ -21,7 +21,7 @@ Fase actual: 0 - Bootstrap
 
 ---
 
-## Fase 0 - Bootstrap  `[~]`
+## Fase 0 - Bootstrap  `[x]`
 
 - [x] Estructura de carpetas `app/` y `tests/`
 - [x] `pyproject.toml` (uv, ruff, mypy, pytest)
@@ -34,8 +34,8 @@ Fase actual: 0 - Bootstrap
 - [x] CI en `.github/workflows/ci.yml`
 - [x] `git init` + remote `origin` (GitHub)
 - [x] Primer commit y push a `main`
-- [ ] Verificar `docker compose up` (Docker Desktop detenido en el entorno actual)
-- [ ] Verificar CI en verde en GitHub
+- [x] Verificar `docker compose up` (PostgreSQL 16.16 healthy)
+- [x] Verificar CI en verde en GitHub (runs #1 y #2: success)
 
 Aceptacion: `docker compose up` levanta Postgres y CI en verde.
 
