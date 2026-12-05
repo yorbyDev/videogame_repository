@@ -33,7 +33,7 @@ Fase actual: 0 - Bootstrap
 - [x] `PROJECT_PLAN.md` (este documento)
 - [x] CI en `.github/workflows/ci.yml`
 - [x] `git init` + remote `origin` (GitHub)
-- [ ] Primer commit y push a `main`
+- [x] Primer commit y push a `main`
 - [ ] Verificar `docker compose up` (Docker Desktop detenido en el entorno actual)
 - [ ] Verificar CI en verde en GitHub
 
