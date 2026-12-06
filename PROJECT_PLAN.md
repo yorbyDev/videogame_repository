@@ -6,14 +6,14 @@ Plan de desarrollo por fases del backend. Actualizar el estado al inicio y cierr
 
 ```
 Leyenda:  [ ] pendiente   [~] en progreso   [x] terminada
-Fase actual: 2 - CRUD Games (pendiente de aprobacion)
+Fase actual: 3 - Import Excel (pendiente de aprobacion)
 ```
 
 | Fase | Estado |
 |---|---|
 | 0. Bootstrap | `[x]` |
 | 1. Dominio + BD | `[x]` |
-| 2. CRUD Games | `[ ]` |
+| 2. CRUD Games | `[x]` |
 | 3. Import Excel | `[ ]` |
 | 4. Enriquecimiento (RAWG) | `[ ]` |
 | 5. Analitica | `[ ]` |
@@ -54,16 +54,20 @@ Aceptacion: migracion up/down OK y tests de modelos pasan (20 tests).
 Nota: plataforma, genero, tienda y matiz se modelan como tablas de catalogo (no Enum) para
 permitir altas sin migracion; `InterestStatus` y `ExternalSource` permanecen como Enum.
 
-## Fase 2 - CRUD Games  `[ ]`
+## Fase 2 - CRUD Games  `[x]`
 
-- [ ] Schemas Pydantic (create/update/read/page)
-- [ ] `game_repository` con filtros, paginacion y orden
-- [ ] `game_service` con reglas de negocio
-- [ ] Endpoints `/api/v1/games` (POST, GET, GET/{id}, PATCH, DELETE)
-- [ ] Indices verificados (`status`, `is_installed`, `platform`, `nuance`)
-- [ ] Tests de integracion CRUD/filtros
+- [x] Schemas Pydantic (create/update/read/page/filtros)
+- [x] `game_repository` con filtros, paginacion y orden
+- [x] `game_service` con reglas de negocio
+- [x] Endpoints `/api/v1/games` (POST, GET, GET/{id}, PATCH, DELETE)
+- [x] `GET /api/v1/catalogs` de solo lectura
+- [x] Indices verificados (`interest_status`, `is_installed`, `platform_id`, `nuance_id`)
+- [x] Tests de integracion CRUD/filtros
+- [x] Documentacion en `docs/architecture.md`
 
-Aceptacion: filtros y paginacion probados; tests verdes.
+Aceptacion: filtros y paginacion probados; tests verdes (60 tests).
+
+Nota: el borrado es fisico e irreversible y exige `confirm=true`; sin confirmacion responde 400.
 
 ## Fase 3 - Import Excel  `[ ]`
 

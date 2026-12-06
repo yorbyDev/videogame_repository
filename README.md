@@ -47,6 +47,22 @@ uv run uvicorn app.main:app --reload
 > El contenedor expone PostgreSQL en el puerto `5433` para evitar conflictos con una
 > instalacion local en `5432`. Ajusta `DATABASE_URL` en `.env` si usas otro puerto.
 
+## API
+
+Prefijo `/api/v1`:
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| `GET` | `/games` | Lista paginada con filtros y orden |
+| `POST` | `/games` | Crea un juego |
+| `GET` | `/games/{id}` | Obtiene un juego |
+| `PATCH` | `/games/{id}` | Actualiza parcialmente |
+| `DELETE` | `/games/{id}?confirm=true` | Borra permanentemente |
+| `GET` | `/catalogs` | Catálogos activos |
+
+`DELETE` es permanente e irreversible: sin `confirm=true` responde 400 y no borra. La referencia
+completa está en `/docs` (Swagger/OpenAPI).
+
 ## Calidad
 
 ```bash
@@ -58,6 +74,7 @@ uv run pytest
 
 ## Documentacion del proyecto
 
+- `docs/architecture.md`: cómo funciona la app, modelo de dominio, capas y errores.
 - `AGENTS.md`: reglas de arquitectura, convenciones y flujo de trabajo.
 - `PROJECT_PLAN.md`: fases, criterios de aceptacion y checklist de estado.
 
@@ -73,4 +90,5 @@ app/
   schemas/        Esquemas Pydantic
   core/           Configuracion, base de datos, utilidades transversales
 tests/
+docs/             Documentacion de arquitectura y funcionamiento
 ```
