@@ -59,9 +59,29 @@ Prefijo `/api/v1`:
 | `PATCH` | `/games/{id}` | Actualiza parcialmente |
 | `DELETE` | `/games/{id}?confirm=true` | Borra permanentemente |
 | `GET` | `/catalogs` | Catálogos activos |
+| `POST` | `/imports/excel` | Importa un `.xlsx` con upsert idempotente |
 
 `DELETE` es permanente e irreversible: sin `confirm=true` responde 400 y no borra. La referencia
 completa está en `/docs` (Swagger/OpenAPI).
+
+### Importacion Excel
+
+`POST /api/v1/imports/excel` recibe `multipart/form-data`:
+
+- `file`: archivo `.xlsx` (máximo 10 MB).
+- `sheet_name`: opcional; por defecto `Tabla_Videojuegos`.
+- `dry_run`: opcional; valida y devuelve el reporte sin escribir en la base de datos.
+
+```powershell
+curl.exe -X POST http://127.0.0.1:8000/api/v1/imports/excel `
+  -F "file=@data/Control de Videojuegos.xlsx" `
+  -F "dry_run=true"
+```
+
+La importación es idempotente por `(título, plataforma, tienda)`: vuelve a importar el mismo
+archivo actualiza los juegos existentes en lugar de duplicarlos. Si hay errores de fila no aplica
+ningún cambio y devuelve el detalle en `errors` con `applied=false`; las incidencias no bloqueantes
+se informan en `warnings`.
 
 ## Calidad
 

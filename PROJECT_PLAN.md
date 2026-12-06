@@ -6,7 +6,7 @@ Plan de desarrollo por fases del backend. Actualizar el estado al inicio y cierr
 
 ```
 Leyenda:  [ ] pendiente   [~] en progreso   [x] terminada
-Fase actual: 3 - Import Excel (pendiente de aprobacion)
+Fase actual: 4 - Enriquecimiento (RAWG) (pendiente de aprobacion)
 ```
 
 | Fase | Estado |
@@ -14,7 +14,7 @@ Fase actual: 3 - Import Excel (pendiente de aprobacion)
 | 0. Bootstrap | `[x]` |
 | 1. Dominio + BD | `[x]` |
 | 2. CRUD Games | `[x]` |
-| 3. Import Excel | `[ ]` |
+| 3. Import Excel | `[x]` |
 | 4. Enriquecimiento (RAWG) | `[ ]` |
 | 5. Analitica | `[ ]` |
 | 6. Hardening | `[ ]` |
@@ -69,16 +69,22 @@ Aceptacion: filtros y paginacion probados; tests verdes (60 tests).
 
 Nota: el borrado es fisico e irreversible y exige `confirm=true`; sin confirmacion responde 400.
 
-## Fase 3 - Import Excel  `[ ]`
+## Fase 3 - Import Excel  `[x]`
 
-Requiere el `.xlsx` o al menos sus columnas y valores reales (sobre todo `matiz`).
+- [x] Mapeo de las 8 columnas reales y valores de `InterestStatus`
+- [x] Parser `.xlsx` con hoja `Tabla_Videojuegos`, cabeceras y límite de 10 MB
+- [x] `import_service` idempotente (upsert por clave natural)
+- [x] Resolución/creación automática de catálogos por nombre
+- [x] Endpoint `POST /api/v1/imports/excel` + reporte de errores/warnings
+- [x] `dry_run` y modo todo-o-nada: si hay errores de fila no aplica cambios
+- [x] Anomalía `Arcade / Casual` en `Matiz` → `No aplica` + warning
+- [x] Tests: doble importación, dry-run, catálogos nuevos, errores y API
 
-- [ ] Definir mapeo de columnas y valores de Enums reales
-- [ ] `import_service` idempotente (upsert por clave natural)
-- [ ] Endpoint `POST /api/v1/imports/excel` + reporte
-- [ ] Tests: subir dos veces el mismo archivo no duplica
+Aceptacion: import idempotente y reporte de errores correcto (94 tests).
 
-Aceptacion: import idempotente y reporte de errores correcto.
+Nota: los errores de fila se devuelven como 200 con `applied=false`; un workbook inválido
+responde 422. La importación sobrescribe los campos de juegos existentes (upsert) y conserva
+las erratas de los títulos.
 
 ## Fase 4 - Enriquecimiento (RAWG)  `[ ]`
 
