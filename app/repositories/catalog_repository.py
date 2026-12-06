@@ -22,9 +22,18 @@ class CatalogRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
+    async def get_by_id(self, model: type[CatalogT], item_id: int) -> CatalogT | None:
+        return await self._session.get(model, item_id)
+
     async def get_by_slug(self, model: type[CatalogT], slug: str) -> CatalogT | None:
         result = await self._session.execute(select(model).where(model.slug == slug))
         return result.scalar_one_or_none()
+
+    async def list_active(self, model: type[CatalogT]) -> list[CatalogT]:
+        result = await self._session.execute(
+            select(model).where(model.is_active.is_(True)).order_by(model.sort_order, model.name)
+        )
+        return list(result.scalars().all())
 
     async def get_or_create(self, model: type[CatalogT], name: str) -> tuple[CatalogT, bool]:
         clean_name = name.strip()
