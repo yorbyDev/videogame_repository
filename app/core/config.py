@@ -17,7 +17,8 @@ class Settings(BaseSettings):
     environment: str = "development"
     api_v1_prefix: str = "/api/v1"
 
-    database_url: str = "postgresql+asyncpg://videogames:videogames@localhost:5432/videogames"
+    database_url: str = "postgresql+asyncpg://videogames:videogames@localhost:5433/videogames"
+    database_echo: bool = False
 
     rawg_api_key: SecretStr = SecretStr("")
     rawg_base_url: str = "https://api.rawg.io/api"

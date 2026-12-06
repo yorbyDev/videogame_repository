@@ -6,13 +6,13 @@ Plan de desarrollo por fases del backend. Actualizar el estado al inicio y cierr
 
 ```
 Leyenda:  [ ] pendiente   [~] en progreso   [x] terminada
-Fase actual: 1 - Dominio + BD (pendiente de aprobacion)
+Fase actual: 2 - CRUD Games (pendiente de aprobacion)
 ```
 
 | Fase | Estado |
 |---|---|
 | 0. Bootstrap | `[x]` |
-| 1. Dominio + BD | `[ ]` |
+| 1. Dominio + BD | `[x]` |
 | 2. CRUD Games | `[ ]` |
 | 3. Import Excel | `[ ]` |
 | 4. Enriquecimiento (RAWG) | `[ ]` |
@@ -39,15 +39,20 @@ Fase actual: 1 - Dominio + BD (pendiente de aprobacion)
 
 Aceptacion: `docker compose up` levanta Postgres y CI en verde.
 
-## Fase 1 - Dominio + BD  `[ ]`
+## Fase 1 - Dominio + BD  `[x]`
 
-- [ ] Enums (`Platform`, `StoreFormat`, `InterestStatus`, `Nuance`)
-- [ ] Modelos `games` y `game_external_metadata` + indices
-- [ ] `core/database.py` (engine, `async_sessionmaker`, `get_session`)
-- [ ] Alembic configurado + migracion inicial aplicada/revertida
-- [ ] Repositorio base + tests de persistencia
+- [x] Enums controlados (`InterestStatus`, `ExternalSource`)
+- [x] Lookup tables `platforms`, `genres`, `store_formats`, `nuances` (extensibles)
+- [x] Modelos `games` y `game_external_metadata` + indices y constraints
+- [x] `core/database.py` (engine, `async_sessionmaker`, `get_session`)
+- [x] Seed idempotente de catalogos (`python -m app.db.seed`)
+- [x] Alembic configurado + migracion inicial aplicada/revertida
+- [x] Repositorio base (`BaseRepository`, `CatalogRepository`) + tests de persistencia
 
-Aceptacion: migracion up/down OK y tests de modelos pasan.
+Aceptacion: migracion up/down OK y tests de modelos pasan (20 tests).
+
+Nota: plataforma, genero, tienda y matiz se modelan como tablas de catalogo (no Enum) para
+permitir altas sin migracion; `InterestStatus` y `ExternalSource` permanecen como Enum.
 
 ## Fase 2 - CRUD Games  `[ ]`
 

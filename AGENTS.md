@@ -53,6 +53,9 @@ No se hace `commit`, `push` ni PR sin peticion explicita del usuario.
 ```bash
 uv sync
 uv run uvicorn app.main:app --reload
+uv run alembic upgrade head
+uv run alembic downgrade base
+uv run python -m app.db.seed
 uv run ruff check .
 uv run ruff format .
 uv run mypy app
@@ -62,6 +65,9 @@ docker compose up -d
 
 Nota Windows: si `uv` no esta en el PATH, usar
 `C:\Users\<usuario>\AppData\Roaming\Python\Python312\Scripts\uv.exe`.
+
+Nota Docker: el contenedor expone PostgreSQL en `localhost:5433` para evitar conflictos con
+instalaciones locales en `5432`; `DATABASE_URL` debe apuntar a ese puerto.
 
 ## 6. Variables de entorno
 

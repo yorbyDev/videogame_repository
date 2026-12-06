@@ -30,15 +30,22 @@ uv sync
 # 2. Configuracion local
 Copy-Item .env.example .env
 
-# 3. Base de datos
+# 3. Base de datos (PostgreSQL expuesto en localhost:5433)
 docker compose up -d
 
-# 4. API en modo desarrollo
+# 4. Migraciones y catalogos iniciales
+uv run alembic upgrade head
+uv run python -m app.db.seed
+
+# 5. API en modo desarrollo
 uv run uvicorn app.main:app --reload
 ```
 
 - Health: <http://127.0.0.1:8000/health>
 - OpenAPI/Swagger: <http://127.0.0.1:8000/docs>
+
+> El contenedor expone PostgreSQL en el puerto `5433` para evitar conflictos con una
+> instalacion local en `5432`. Ajusta `DATABASE_URL` en `.env` si usas otro puerto.
 
 ## Calidad
 
