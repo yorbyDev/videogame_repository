@@ -1,7 +1,12 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.services.errors import ConflictError, InvalidReferenceError, NotFoundError
+from app.services.errors import (
+    ConflictError,
+    InvalidReferenceError,
+    InvalidWorkbookError,
+    NotFoundError,
+)
 
 
 def register_exception_handlers(app: FastAPI) -> None:
@@ -17,4 +22,8 @@ def register_exception_handlers(app: FastAPI) -> None:
     async def handle_invalid_reference(
         _request: Request, exc: InvalidReferenceError
     ) -> JSONResponse:
+        return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+    @app.exception_handler(InvalidWorkbookError)
+    async def handle_invalid_workbook(_request: Request, exc: InvalidWorkbookError) -> JSONResponse:
         return JSONResponse(status_code=422, content={"detail": str(exc)})
